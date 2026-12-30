@@ -1,11 +1,29 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { JACKPOT_COPY, JACKPOTS, type Jackpot, type ReelSymbol } from "@/lib/campaign";
+import {
+  easeRatchet,
+  playJackpot,
+  playLeverClunk,
+  playReelStop,
+  setSlotMuted,
+  slotAudioAvailable,
+  startRatchet,
+  stopRatchet,
+  unlockSlotAudio,
+} from "@/lib/slotSounds";
 import { ReelIcon } from "./ReelSymbols";
 
-const FILLERS: ReelSymbol[] = ["lemon", "bell", "star", "bolt", "coin", "cherries"];
+const FILLERS: ReelSymbol[] = ["cherries", "star", "bolt", "cherries", "star", "cherries"];
 const REEL_IDLE: ReelSymbol[] = ["cherries", "cherries", "star"];
+const REEL_BAYS = [
+  { left: "27.3%", top: "17.5%", width: "13.5%", height: "50.5%" },
+  { left: "42.6%", top: "17.5%", width: "13.9%", height: "50.5%" },
+  { left: "58.3%", top: "17.5%", width: "13.7%", height: "50.5%" },
+] as const;
+const STRIP_STEPS = 16;
+const SPIN_MS = [1180, 1580, 2040];
 
 export function SlotMachine({
   onJackpot,
@@ -14,28 +32,51 @@ export function SlotMachine({
 }) {
   const [spinning, setSpinning] = useState(false);
   const [pulled, setPulled] = useState(false);
-  const [stopped, setStopped] = useState([true, true, true]);
+  const [reelState, setReelState] = useState<Array<"idle" | "spinning" | "stopped">>([
+    "idle",
+    "idle",
+    "idle",
+  ]);
   const [reels, setReels] = useState<ReelSymbol[]>(REEL_IDLE);
+  const [strips, setStrips] = useState<ReelSymbol[][]>([[], [], []]);
   const [result, setResult] = useState<Jackpot | null>(null);
   const [burst, setBurst] = useState(0);
+  const [muted, setMuted] = useState(false);
+  const [audioReady, setAudioReady] = useState(true);
 
-  const strips = useMemo(
-    () =>
-      [0, 1, 2].map((reel) =>
-        Array.from({ length: 24 }, (_, index) => FILLERS[(index + reel * 2) % FILLERS.length]),
-      ),
-    [],
-  );
+  const idleReady = useMemo(() => reelState.every((state) => state !== "spinning"), [reelState]);
+
+  useEffect(() => {
+    setAudioReady(slotAudioAvailable());
+    return () => stopRatchet();
+  }, []);
+
+  function toggleSound() {
+    const next = !muted;
+    setMuted(next);
+    setSlotMuted(next);
+    if (!next) unlockSlotAudio();
+  }
 
   function spin() {
-    if (spinning) return;
+    if (spinning || !idleReady) return;
+    unlockSlotAudio();
+    playLeverClunk();
+    startRatchet();
     const jackpot = JACKPOTS[Math.floor(Math.random() * JACKPOTS.length)];
     const symbols = JACKPOT_COPY[jackpot].symbols;
+    const nextStrips = symbols.map((symbol, reel) => {
+      const strip = Array.from({ length: STRIP_STEPS - 1 }, (_, index) => FILLERS[(index + reel * 2) % FILLERS.length]);
+      strip.push(symbol);
+      return strip;
+    });
+
     setPulled(true);
-    window.setTimeout(() => setPulled(false), 480);
+    window.setTimeout(() => setPulled(false), 520);
     setResult(null);
     setSpinning(true);
-    setStopped([false, false, false]);
+    setStrips(nextStrips);
+    setReelState(["spinning", "spinning", "spinning"]);
 
     symbols.forEach((symbol, index) => {
       window.setTimeout(() => {
@@ -44,18 +85,22 @@ export function SlotMachine({
           next[index] = symbol;
           return next;
         });
-        setStopped((current) => {
-          const next = [...current];
-          next[index] = true;
+        setReelState((current) => {
+          const next = [...current] as Array<"idle" | "spinning" | "stopped">;
+          next[index] = "stopped";
           return next;
         });
+        playReelStop(index);
+        easeRatchet(index + 1);
         if (index === 2) {
+          stopRatchet();
+          playJackpot(jackpot === "grote");
           setSpinning(false);
           setResult(jackpot);
           setBurst((value) => value + 1);
           onJackpot(jackpot);
         }
-      }, 900 + index * 550);
+      }, SPIN_MS[index]);
     });
   }
 
@@ -65,50 +110,72 @@ export function SlotMachine({
       <h2 id="machine-title">Draai voor 2027</h2>
       <p className="lede">Iedereen die met AI aan de slag gaat, wint. Deze automaat liegt daar niet over.</p>
 
-      <div className="machine" data-spinning={spinning ? "true" : "false"}>
-        <div className="machine-top">
-          <span>Kersen</span>
-          <strong>2027</strong>
-          <span>Jackpot</span>
-        </div>
-        <div className="reel-bay">
-          <div className="reels">
-            {reels.map((symbol, index) => (
-              <div className="reel" key={index} data-spinning={stopped[index] ? "false" : "true"}>
-                <div className="reel-strip">
-                  {(stopped[index] ? [symbol] : strips[index]).map((item, itemIndex) => (
-                    <span key={`${index}-${itemIndex}`}>
-                      <ReelIcon symbol={item} />
-                    </span>
-                  ))}
-                </div>
-                <i className="reel-glass" aria-hidden="true" />
+      <div className="cabinet-stage" data-pulled={pulled ? "true" : "false"}>
+        <img
+          className="cabinet-photo"
+          src="/slot-cabinet.jpg"
+          alt="Goud-zwarte 2027-kersenautomaat"
+          width={1280}
+          height={720}
+        />
+        {REEL_BAYS.map((bay, index) => {
+          const state = reelState[index];
+          const items = state === "spinning" ? strips[index] : [reels[index]];
+          return (
+            <div
+              className="cabinet-reel"
+              key={index}
+              data-state={state}
+              style={{
+                left: bay.left,
+                top: bay.top,
+                width: bay.width,
+                height: bay.height,
+                ["--spin-ms" as string]: `${SPIN_MS[index]}ms`,
+                ["--steps" as string]: String(STRIP_STEPS),
+              }}
+            >
+              <div className="cabinet-strip">
+                {items.map((symbol, itemIndex) => (
+                  <span key={`${index}-${itemIndex}-${symbol}`}>
+                    <ReelIcon symbol={symbol} />
+                  </span>
+                ))}
               </div>
-            ))}
-          </div>
-        </div>
-        <div className="machine-deck">
-          <span />
-          <span />
-          <span />
-          <span />
-          <i />
-        </div>
+            </div>
+          );
+        })}
+        <button
+          className="cabinet-hotspot cabinet-spin"
+          type="button"
+          onClick={spin}
+          disabled={spinning}
+          aria-label="Draai voor 2027"
+        />
+        <button
+          className="cabinet-hotspot cabinet-lever"
+          type="button"
+          onClick={spin}
+          disabled={spinning}
+          aria-label="Trek aan de hendel"
+          title="Trek aan de hendel"
+        />
+      </div>
+
+      <div className="machine-actions">
         <button className="spin-btn" type="button" onClick={spin} disabled={spinning}>
           {spinning ? "De rollen draaien…" : "Draai voor 2027"}
         </button>
         <button
-          className="lever"
+          className="sound-toggle"
           type="button"
-          onClick={spin}
-          disabled={spinning}
-          data-pulled={pulled ? "true" : "false"}
-          aria-label="Haal de hendel over"
+          onClick={toggleSound}
+          aria-pressed={!muted}
+          aria-label={muted ? "Geluid aan" : "Geluid uit"}
+          title={audioReady ? (muted ? "Geluid aan" : "Geluid uit") : "Geluid is niet beschikbaar in deze browser"}
+          disabled={!audioReady}
         >
-          <span className="lever-arm">
-            <span className="lever-knob" />
-          </span>
-          <span className="lever-base" />
+          <SpeakerIcon muted={muted || !audioReady} />
         </button>
       </div>
 
@@ -133,6 +200,19 @@ export function SlotMachine({
 
       {burst > 0 ? <Confetti key={burst} /> : null}
     </section>
+  );
+}
+
+function SpeakerIcon({ muted }: { muted: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+      <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
+      {muted ? (
+        <path d="M16 9l5 6M21 9l-5 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      ) : (
+        <path d="M16.5 8.5a5 5 0 0 1 0 7M18.8 6.2a8 8 0 0 1 0 11.6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      )}
+    </svg>
   );
 }
 
