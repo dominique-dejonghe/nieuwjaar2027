@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
-import { Bodoni_Moda, Source_Sans_3 } from "next/font/google";
+import { JetBrains_Mono, Manrope, Outfit } from "next/font/google";
 import "./globals.css";
 
-const display = Bodoni_Moda({
+const display = Outfit({
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700"],
   variable: "--font-display",
 });
 
-const sans = Source_Sans_3({
+const sans = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   variable: "--font-sans",
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -23,7 +28,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="nl-BE">
+    <html lang="nl-BE" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <head>
         <meta property="og:title" content="Nieuwjaarscampagne 2027" />
         <meta property="og:image" content="/og.jpg" />
@@ -32,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
       </head>
-      <body className={`${display.variable} ${sans.variable}`}>{children}</body>
+      <body>{children}</body>
     </html>
   );
 }

@@ -8,22 +8,25 @@ export type Jackpot = (typeof JACKPOTS)[number];
 export type Focus = (typeof FOCUSSEN)[number];
 export type Houding = (typeof HOUDINGEN)[number];
 
+export const REEL_SYMBOLS = ["cherries", "star", "bolt", "lemon", "bell", "coin"] as const;
+export type ReelSymbol = (typeof REEL_SYMBOLS)[number];
+
 export const JACKPOT_COPY: Record<
   Jackpot,
-  { symbols: [string, string, string]; title: string; line: string }
+  { symbols: [ReelSymbol, ReelSymbol, ReelSymbol]; title: string; line: string }
 > = {
   grote: {
-    symbols: ["🍒", "🍒", "🍒"],
+    symbols: ["cherries", "cherries", "cherries"],
     title: "Grote 2027-Jackpot",
     line: "Volle bak! 2027 wordt het jaar waarin jij het verschil maakt.",
   },
   versneller: {
-    symbols: ["🍒", "🍒", "⭐"],
+    symbols: ["cherries", "cherries", "star"],
     title: "AI-Versneller Jackpot",
     line: "Twee kersen en een duw in de rug: met AI win je elke week uren terug.",
   },
   doorbraak: {
-    symbols: ["🍒", "🍒", "⚡"],
+    symbols: ["cherries", "cherries", "bolt"],
     title: "Doorbraak-Jackpot",
     line: "Snelle start: één slimme gewoonte met Grok Bot zet heel 2027 in beweging.",
   },

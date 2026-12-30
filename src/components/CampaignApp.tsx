@@ -139,7 +139,9 @@ export function CampaignApp({
           ) : null}
         </div>
         <figure className="portrait">
-          <img src="/dominique.png" alt="Dominique Dejonghe" width={280} height={280} />
+          <span className="portrait-ring">
+            <img src="/dominique.png" alt="Dominique Dejonghe" width={280} height={280} />
+          </span>
           <figcaption>Dominique Dejonghe</figcaption>
         </figure>
       </header>
@@ -149,8 +151,13 @@ export function CampaignApp({
       <SlotMachine onJackpot={setJackpot} />
 
       <section className="soleil" aria-labelledby="soleil-title">
-        <p className="kicker">Madame Soleil 2.0</p>
-        <h2 id="soleil-title">Jouw persoonlijke 2027-voorspelling</h2>
+        <div className="soleil-head">
+          <img className="soleil-portrait" src="/dominique.png" alt="" width={64} height={64} />
+          <div>
+            <p className="kicker">Madame Soleil 2.0</p>
+            <h2 id="soleil-title">Jouw persoonlijke 2027-voorspelling</h2>
+          </div>
+        </div>
         <p className="lede">
           {displayName === "daar" ? "Kies" : `${displayName}, kies`} waar jij in 2027 het verschil wilt maken,
           en hoe dicht je vandaag al bij AI staat.

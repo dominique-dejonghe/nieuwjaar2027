@@ -102,8 +102,13 @@ export function VoiceCard({
 
   return (
     <section className="voice-card" aria-labelledby="voice-title">
-      <p className="kicker">Persoonlijke boodschap</p>
-      <h2 id="voice-title">Luister naar Dominique&apos;s persoonlijke boodschap voor jou</h2>
+      <div className="voice-head">
+        <img className="voice-portrait" src="/dominique.png" alt="" width={72} height={72} />
+        <div>
+          <p className="kicker">Persoonlijke boodschap</p>
+          <h2 id="voice-title">Luister naar Dominique&apos;s persoonlijke boodschap voor jou</h2>
+        </div>
+      </div>
       <div className="voice-row">
         <button className="play-btn" type="button" onClick={toggle} disabled={loading} aria-pressed={playing}>
           <span className="play-icon" aria-hidden="true">

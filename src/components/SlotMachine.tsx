@@ -1,9 +1,11 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { JACKPOT_COPY, JACKPOTS, type Jackpot } from "@/lib/campaign";
+import { JACKPOT_COPY, JACKPOTS, type Jackpot, type ReelSymbol } from "@/lib/campaign";
+import { ReelIcon } from "./ReelSymbols";
 
-const FILLERS = ["🍋", "🔔", "⭐", "⚡", "🍇", "🍒"];
+const FILLERS: ReelSymbol[] = ["lemon", "bell", "star", "bolt", "coin", "cherries"];
+const REEL_IDLE: ReelSymbol[] = ["cherries", "cherries", "star"];
 
 export function SlotMachine({
   onJackpot,
@@ -11,8 +13,9 @@ export function SlotMachine({
   onJackpot: (jackpot: Jackpot) => void;
 }) {
   const [spinning, setSpinning] = useState(false);
+  const [pulled, setPulled] = useState(false);
   const [stopped, setStopped] = useState([true, true, true]);
-  const [reels, setReels] = useState(["🍒", "🍋", "⭐"]);
+  const [reels, setReels] = useState<ReelSymbol[]>(REEL_IDLE);
   const [result, setResult] = useState<Jackpot | null>(null);
   const [burst, setBurst] = useState(0);
 
@@ -28,10 +31,11 @@ export function SlotMachine({
     if (spinning) return;
     const jackpot = JACKPOTS[Math.floor(Math.random() * JACKPOTS.length)];
     const symbols = JACKPOT_COPY[jackpot].symbols;
+    setPulled(true);
+    window.setTimeout(() => setPulled(false), 480);
     setResult(null);
     setSpinning(true);
     setStopped([false, false, false]);
-    setReels(["·", "·", "·"]);
 
     symbols.forEach((symbol, index) => {
       window.setTimeout(() => {
@@ -61,34 +65,60 @@ export function SlotMachine({
       <h2 id="machine-title">Draai voor 2027</h2>
       <p className="lede">Iedereen die met AI aan de slag gaat, wint. Deze automaat liegt daar niet over.</p>
 
-      <div className="machine">
+      <div className="machine" data-spinning={spinning ? "true" : "false"}>
         <div className="machine-top">
-          <span>KERSEN</span>
+          <span>Kersen</span>
           <strong>2027</strong>
-          <span>JACKPOT</span>
+          <span>Jackpot</span>
         </div>
-        <div className="reels">
-          {reels.map((symbol, index) => (
-            <div className="reel" key={index} data-spinning={stopped[index] ? "false" : "true"}>
-              <div className="reel-strip">
-                {(stopped[index] ? [symbol] : strips[index]).map((item, itemIndex) => (
-                  <span key={`${index}-${itemIndex}`}>{item}</span>
-                ))}
+        <div className="reel-bay">
+          <div className="reels">
+            {reels.map((symbol, index) => (
+              <div className="reel" key={index} data-spinning={stopped[index] ? "false" : "true"}>
+                <div className="reel-strip">
+                  {(stopped[index] ? [symbol] : strips[index]).map((item, itemIndex) => (
+                    <span key={`${index}-${itemIndex}`}>
+                      <ReelIcon symbol={item} />
+                    </span>
+                  ))}
+                </div>
+                <i className="reel-glass" aria-hidden="true" />
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
+        </div>
+        <div className="machine-deck">
+          <span />
+          <span />
+          <span />
+          <span />
+          <i />
         </div>
         <button className="spin-btn" type="button" onClick={spin} disabled={spinning}>
           {spinning ? "De rollen draaien…" : "Draai voor 2027"}
         </button>
-        <button className="lever" type="button" onClick={spin} disabled={spinning} aria-label="Haal de hendel over">
-          <span />
+        <button
+          className="lever"
+          type="button"
+          onClick={spin}
+          disabled={spinning}
+          data-pulled={pulled ? "true" : "false"}
+          aria-label="Haal de hendel over"
+        >
+          <span className="lever-arm">
+            <span className="lever-knob" />
+          </span>
+          <span className="lever-base" />
         </button>
       </div>
 
       {result ? (
         <div className="win-banner" role="status">
-          <p className="kicker">{JACKPOT_COPY[result].symbols.join(" ")}</p>
+          <div className="win-symbols" aria-hidden="true">
+            {JACKPOT_COPY[result].symbols.map((symbol, index) => (
+              <ReelIcon key={`${result}-${index}`} symbol={symbol} />
+            ))}
+          </div>
           <h3>{JACKPOT_COPY[result].title}</h3>
           <p>{JACKPOT_COPY[result].line}</p>
         </div>
@@ -116,7 +146,7 @@ function Confetti() {
           style={{
             left: `${(bit * 17) % 100}%`,
             animationDelay: `${(bit % 8) * 40}ms`,
-            background: bit % 3 === 0 ? "#c6a15b" : bit % 3 === 1 ? "#b4233a" : "#f3e6c4",
+            background: bit % 3 === 0 ? "#d4a84f" : bit % 3 === 1 ? "#c81d25" : "#f1d287",
           }}
         />
       ))}
