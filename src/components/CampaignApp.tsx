@@ -14,12 +14,14 @@ import {
 } from "@/lib/campaign";
 import { SlotMachine } from "./SlotMachine";
 import { VoiceCard } from "./VoiceCard";
+import { WishForm } from "./WishForm";
+import { WishesWall } from "./WishesWall";
 
 const GROEP_LINE: Record<Groep | "", string> = {
   "": "Ik wilde je dit jaar iets persoonlijkers sturen dan een standaardkaart.",
   vrienden: "Je kent me: ik stuur zelden iets dat klinkt als een nieuwsbrief.",
   kennissen: "We kennen elkaar, en ik wilde je dit jaar iets persoonlijkers sturen.",
-  zakelijk: "Geen standaard eindejaarsmail. Wel een oprechte wens, en een uitnodiging.",
+  zakelijk: "We kennen elkaar van het werk, en ik wilde je toch iets persoonlijkers sturen.",
 };
 
 export function CampaignApp({
@@ -36,23 +38,19 @@ export function CampaignApp({
   const [jackpot, setJackpot] = useState<Jackpot | "">("");
   const [focus, setFocus] = useState<Focus | "">("");
   const [houding, setHouding] = useState<Houding | "">("");
-  const [predictionId, setPredictionId] = useState("");
-  const [teaser, setTeaser] = useState("");
   const [full, setFull] = useState("");
-  const [email, setEmail] = useState(initialEmail);
-  const [optIn, setOptIn] = useState(false);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
-  const [website, setWebsite] = useState("");
+  const [coinDrop, setCoinDrop] = useState(false);
+  const [wallKey, setWallKey] = useState(0);
 
   const displayName = naam || "daar";
   const greeting = naam ? `Geen standaard nieuwjaarskaart dit jaar, ${naam}` : "Geen standaard nieuwjaarskaart dit jaar";
-
   const blocks = useMemo(() => parseBody(full), [full]);
 
   async function askPrediction() {
     if (!jackpot || !focus || !houding) {
-      setError("Kies eerst je jackpot, je focus en je AI-houding.");
+      setError("Kies eerst je jackpot, je focus en hoe je het jaar ingaat.");
       return;
     }
     setBusy("prediction");
@@ -63,43 +61,11 @@ export function CampaignApp({
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ naam, groep: initialGroep, jackpot, focus, houding }),
       });
-      const data = (await response.json()) as { id?: string; teaser?: string; error?: string };
-      if (!response.ok || !data.id || !data.teaser) throw new Error(data.error || "De voorspelling lukte niet.");
-      setPredictionId(data.id);
-      setTeaser(data.teaser);
-      setFull("");
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "De voorspelling lukte niet.");
-    } finally {
-      setBusy("");
-    }
-  }
-
-  async function unlock(event: React.FormEvent) {
-    event.preventDefault();
-    setBusy("lead");
-    setError("");
-    try {
-      const response = await fetch("/api/leads", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          email,
-          optIn,
-          predictionId,
-          naam,
-          groep: initialGroep,
-          jackpot,
-          focus,
-          houding,
-          website,
-        }),
-      });
       const data = (await response.json()) as { body?: string; error?: string };
-      if (!response.ok || !data.body) throw new Error(data.error || "Inschrijven lukte niet.");
+      if (!response.ok || !data.body) throw new Error(data.error || "De voorspelling lukte niet.");
       setFull(data.body);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Inschrijven lukte niet.");
+      setError(err instanceof Error ? err.message : "De voorspelling lukte niet.");
     } finally {
       setBusy("");
     }
@@ -112,9 +78,8 @@ export function CampaignApp({
           <p className="kicker">Eindejaar 2026 · Nieuwjaar 2027</p>
           <h1>{greeting}</h1>
           <p className="lede">
-            {GROEP_LINE[initialGroep]} Iedereen die met AI aan de slag gaat, wint. In 2027 wil ik zoveel
-            mogelijk mensen leren werken met AI, want dit maakt het verschil — en Grok Bot is daar de ideale
-            partner voor.
+            {GROEP_LINE[initialGroep]} Ik wens je een jaar met goesting, goeie mensen en een beetje geluk.
+            Draai gerust de automaat, en laat daarna een wens achter als je wilt.
           </p>
           {!initialName ? (
             <form
@@ -148,7 +113,19 @@ export function CampaignApp({
 
       <VoiceCard naam={naam} groep={initialGroep} jackpot={jackpot} />
 
-      <SlotMachine onJackpot={setJackpot} />
+      <SlotMachine onJackpot={setJackpot} coinDrop={coinDrop} />
+
+      {jackpot ? (
+        <WishForm
+          initialName={naam}
+          initialEmail={initialEmail}
+          onCoin={() => {
+            setCoinDrop(false);
+            window.setTimeout(() => setCoinDrop(true), 20);
+          }}
+          onSaved={() => setWallKey((value) => value + 1)}
+        />
+      ) : null}
 
       <section className="soleil" aria-labelledby="soleil-title">
         <div className="soleil-head">
@@ -159,12 +136,12 @@ export function CampaignApp({
           </div>
         </div>
         <p className="lede">
-          {displayName === "daar" ? "Kies" : `${displayName}, kies`} waar jij in 2027 het verschil wilt maken,
-          en hoe dicht je vandaag al bij AI staat.
+          {displayName === "daar" ? "Kies" : `${displayName}, kies`} waar jij in 2027 zin in hebt, en hoe je
+          het jaar nu al ingaat.
         </p>
 
         <fieldset>
-          <legend>Focus voor 2027</legend>
+          <legend>Waar wil je naartoe in 2027?</legend>
           <div className="choices">
             {FOCUSSEN.map((item) => (
               <button
@@ -180,7 +157,7 @@ export function CampaignApp({
         </fieldset>
 
         <fieldset>
-          <legend>Huidige AI-houding</legend>
+          <legend>Hoe sta je er nu voor?</legend>
           <div className="choices">
             {HOUDINGEN.map((item) => (
               <button
@@ -205,49 +182,6 @@ export function CampaignApp({
         </button>
         {!jackpot ? <p className="fine">Draai eerst de kersenautomaat. De bol kijkt mee naar je jackpot.</p> : null}
 
-        {teaser && !full ? (
-          <div className="teaser">
-            <p>{teaser}</p>
-            {!full ? (
-              <form className="lead-form" onSubmit={unlock}>
-                <label htmlFor="email">Je e-mailadres opent de rest van de voorspelling</label>
-                <input
-                  id="email"
-                  type="email"
-                  value={email}
-                  onChange={(event) => setEmail(event.target.value)}
-                  autoComplete="email"
-                  required
-                />
-                <label className="check">
-                  <input
-                    type="checkbox"
-                    checked={optIn}
-                    required
-                    onChange={(event) => setOptIn(event.target.checked)}
-                  />
-                  <span>
-                    Ja, Dominique mag me deze voorspelling en een nuchtere nieuwjaarsopvolging mailen. Ik kan me
-                    altijd uitschrijven.
-                  </span>
-                </label>
-                <input
-                  className="hp"
-                  tabIndex={-1}
-                  autoComplete="off"
-                  name="website"
-                  aria-hidden="true"
-                  value={website}
-                  onChange={(event) => setWebsite(event.target.value)}
-                />
-                <button className="primary" type="submit" disabled={busy === "lead"}>
-                  {busy === "lead" ? "Even openen…" : "Open de volledige voorspelling"}
-                </button>
-              </form>
-            ) : null}
-          </div>
-        ) : null}
-
         {blocks.length > 0 ? (
           <div className="prediction">
             {blocks.map((block) => (
@@ -256,24 +190,16 @@ export function CampaignApp({
                 <p>{block.text}</p>
               </article>
             ))}
-            <aside className="bridge-card">
-              <p className="kicker">Het echte werk achter de magie</p>
-              <h3>Werk leren uitbesteden aan een AI-ploeg met Grok Bot — jij kiest de richting, je bots doen het werk.</h3>
-              <a className="primary" href="https://ikgeloofinjou.be/">
-                Doe de scan van 1 minuut
-              </a>
-              <p className="fine">
-                Opstartpakket tijdelijk € 499 excl. btw tot en met 31 januari 2027 (daarna € 999 excl. btw).
-              </p>
-            </aside>
           </div>
         ) : null}
 
         {error ? <p className="fine error">{error}</p> : null}
       </section>
 
+      <WishesWall refreshKey={wallKey} />
+
       <footer className="footer">
-        <p>Dominique Dejonghe · ikgeloofinjou.be</p>
+        <p>Dominique Dejonghe · nieuwjaar 2027</p>
       </footer>
     </main>
   );

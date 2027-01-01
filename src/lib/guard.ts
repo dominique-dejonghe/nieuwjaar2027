@@ -46,27 +46,3 @@ export async function rateLimit(
   }
   return null;
 }
-
-export function webhookTarget(): URL | null {
-  const raw = process.env.SYSTEME_WEBHOOK_URL?.trim() ?? "";
-  if (!raw) return null;
-  try {
-    const url = new URL(raw);
-    if (url.protocol !== "https:") return null;
-    const host = url.hostname.toLowerCase();
-    if (
-      host === "localhost" ||
-      host.endsWith(".local") ||
-      host === "127.0.0.1" ||
-      host === "::1" ||
-      host.startsWith("10.") ||
-      host.startsWith("192.168.") ||
-      host.startsWith("169.254.")
-    ) {
-      return null;
-    }
-    return url;
-  } catch {
-    return null;
-  }
-}

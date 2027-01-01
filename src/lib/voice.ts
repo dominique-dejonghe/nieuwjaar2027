@@ -27,10 +27,8 @@ export function composeVoice(input: {
     "Geen standaard nieuwjaarskaart dit jaar.",
     GROEP_LINE[groep],
     jackpot ? JACKPOT_LINE[jackpot] : "Draai gerust de kersenautomaat.",
-    "Iedereen die met AI aan de slag gaat, wint.",
-    "In 2027 wil ik mensen leren werken met AI, want dit maakt het verschil.",
-    "Grok Bot is daar de ideale partner voor.",
-    "Meer op ikgeloofinjou.be.",
+    "Ik wens je een jaar met goesting, goeie mensen en een beetje geluk.",
+    "En als je wilt, laat gerust een wens achter. Die lees ik zelf.",
   ].join(" ");
   return text;
 }

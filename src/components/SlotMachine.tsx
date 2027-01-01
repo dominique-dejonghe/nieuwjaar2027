@@ -27,8 +27,10 @@ const SPIN_MS = [1180, 1580, 2040];
 
 export function SlotMachine({
   onJackpot,
+  coinDrop = false,
 }: {
   onJackpot: (jackpot: Jackpot) => void;
+  coinDrop?: boolean;
 }) {
   const [spinning, setSpinning] = useState(false);
   const [pulled, setPulled] = useState(false);
@@ -110,7 +112,8 @@ export function SlotMachine({
       <h2 id="machine-title">Draai voor 2027</h2>
       <p className="lede">Iedereen die met AI aan de slag gaat, wint. Deze automaat liegt daar niet over.</p>
 
-      <div className="cabinet-stage" data-pulled={pulled ? "true" : "false"}>
+      <div className="cabinet-stage" data-pulled={pulled ? "true" : "false"} data-coin={coinDrop ? "true" : "false"}>
+        {coinDrop ? <span className="coin-drop" aria-hidden="true" /> : null}
         <img
           className="cabinet-photo"
           src="/slot-cabinet.jpg"
@@ -193,8 +196,8 @@ export function SlotMachine({
 
       {result ? (
         <p className="bridge">
-          Leuk om 2027 meteen met een jackpot te beginnen — maar echte winst komt niet uit een fruitautomaat.
-          Wil je het verschil maken, dan ga je aan de slag moeten met AI.
+          Leuk om 2027 meteen met een jackpot te beginnen. De echte winst zit in de mensen rondom jou.
+          Als je wilt, schrijf hieronder een wens terug.
         </p>
       ) : null}
 

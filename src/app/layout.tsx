@@ -23,7 +23,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Geen standaard nieuwjaarskaart — Dominique Dejonghe",
   description:
-    "Een persoonlijke eindejaarsgroet van Dominique Dejonghe. Iedereen die met AI aan de slag gaat, wint.",
+    "Een persoonlijke nieuwjaarsgroet van Dominique Dejonghe voor vrienden en kennissen.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
