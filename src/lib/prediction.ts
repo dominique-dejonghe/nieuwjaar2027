@@ -14,75 +14,75 @@ import {
 
 const JACKPOT_OPEN: Record<Jackpot, string> = {
   grote:
-    "De glazen bol ziet drie kersen op een rij, en daarna geen toeval meer. 2027 wordt het jaar waarin jij het verschil maakt, als je zelf de hendel overhaalt.",
+    "De glazen bol ziet drie kersen op een rij. 2027 begint voor jou met een volle bak geluk, als je zelf de hendel durft over te halen.",
   versneller:
-    "De glazen bol ziet twee kersen en een ster die blijft hangen. Met AI win je elke week uren terug, op voorwaarde dat je die uren ook echt terugpakt.",
+    "De glazen bol ziet twee kersen en een ster die blijft hangen. Er komt een licht jaar aan, op voorwaarde dat je de mooie momenten ook echt vastpakt.",
   doorbraak:
-    "De glazen bol ziet twee kersen en een vonk. Eén slimme gewoonte met Grok Bot zet heel 2027 in beweging, stiller dan je denkt en sneller dan je vreest.",
+    "De glazen bol ziet twee kersen en een vonk. Eén klein voornemen kan heel 2027 in beweging zetten, stiller dan je denkt en dichterbij dan je vreest.",
 };
 
 const FOCUS_BODY: Record<Focus, Record<Houding, string>> = {
   tijd: {
     nieuw:
-      "Jij wilt tijd winnen, en je bent nog niet echt met AI bezig. Dat is geen achterstand, dat is een schone lei. Grok Bot kan in 2027 het saaie voorwerk doen: mails ordenen, een eerste versie schrijven, een lijst uitzoeken. Jij houdt de richting, de bot doet het herhaalwerk. Wie dat leert, wint geen magie. Die wint dinsdagnamiddagen terug.",
+      "Jij wilt tijd voor wat telt, en het jaar voelt nog open. Dat is geen achterstand. Het is ruimte. In 2027 win je geen magie, wel avonden die weer van jou zijn. Kies één ding dat je te lang hebt uitgesteld, en geef het een vaste plek.",
     geprobeerd:
-      "Je hebt al wat met AI gespeeld, en je wilt vooral tijd winnen. In 2027 maakt het verschil wie van losse probeersels een vaste ploeg maakt. Grok Bot is daarvoor gemaakt: jij geeft de opdracht, de bots zoeken, schrijven en volgen op. Niet één slim antwoord, wel werk dat blijft liggen tot het klaar is.",
+      "Je hebt al wat tijd teruggepakt, en je wilt dat het blijft. In 2027 maakt het verschil wie van losse goede voornemens een gewoonte maakt. Niet alles tegelijk. Wel één moment in de week dat je bewust vrijhoudt voor wat je graag doet.",
     dagelijks:
-      "Je gebruikt AI al dagelijks, en toch lekt er nog tijd weg. In 2027 win je uren door werk uit te besteden aan een ploeg, in plaats van zelf elke vraag te blijven stellen. Grok Bot laat bots doorwerken terwijl jij iets anders doet. Jij kiest wat telt. Zij houden de rest in beweging.",
+      "Je bent al goed bezig, en toch lekt er nog tijd weg naar dingen die niet tellen. In 2027 win je uren door vaker nee te zeggen tegen wat je leegmaakt. Jij kiest wat blijft. De rest mag wachten.",
   },
   job: {
     nieuw:
-      "Je wilt sterker staan in je job, en AI is nog geen gewoonte. In 2027 wordt dat verschil zichtbaar tussen wie meekijkt en wie het werk leert uitbesteden. Grok Bot is geen extra scherm om bij te houden. Het is een collega die voorbereidt, samenvat en opvolgt, zodat jij scherper in gesprekken zit.",
+      "Je wilt werk met goesting, en dat gevoel is nog zoek. In 2027 wordt het verschil zichtbaar tussen blijven doen wat moet en opnieuw kiezen wat je energie geeft. Een klein gesprek of een nieuwe taak kan al genoeg zijn om het jaar anders te laten smaken.",
     geprobeerd:
-      "Je hebt AI al eens laten meedenken over je job, en het bleef bij losse hulp. In 2027 wordt je voorsprong groter als je vaste opdrachten geeft: weekvoorbereiding, klantnota's, opvolging. Grok Bot kan die ploeg zijn. Jij blijft de vakman. De bots nemen het sleurwerk.",
+      "Je hebt al eens gevoeld hoe werk lichter wordt als het klopt, en daarna gleed het weer weg. In 2027 loont het om één ding vast te houden: een project, een ritme, of een collega met wie het goed werken is.",
     dagelijks:
-      "Je gebruikt AI al elke dag in je job, dus de volgende stap is niet nog een tool. Het is leren delegeren. In 2027 maakt Grok Bot het verschil door werk zelf af te ronden: uitzoeken, schrijven, mailen, opvolgen. Jij blijft verantwoordelijk voor de richting en het oordeel.",
+      "Je werkt al met goesting, dus de volgende stap is niet harder. Het is bewaren wat goed zit, en op tijd stoppen voor het jaar je opbrandt. Jij blijft de maat van je eigen dagen.",
   },
   project: {
     nieuw:
-      "Je hebt een eigen project in gedachten, en AI voelt nog als iets voor anderen. In 2027 is dat net het moment om te beginnen. Grok Bot kan een klein team zijn rond jouw idee: uitwerken, teksten, planning, opvolging. Jij hoeft geen techneut te worden. Je moet wel de eerste opdracht durven geven.",
+      "Je hebt iets eigens in gedachten, en het voelt nog als iets voor later. In 2027 is later een slechte schuilplaats. Schrijf op wat het moet worden, kies één eerste stap, en doe die terwijl het nog klein is.",
     geprobeerd:
-      "Je project heeft al eens een AI-antwoord gekregen, en daarna bleef het stilliggen. In 2027 win je door het werk te laten doorlopen. Grok Bot kan onderzoeken, schrijven en herinneren, ook als jij even weg bent. Jij kiest de volgende stap. De bots houden het project warm.",
+      "Je eigen ding heeft al eens een begin gekregen, en daarna bleef het liggen. In 2027 win je door het weer op tafel te leggen. Niet perfect. Wel opnieuw. Een uur per week is al een project.",
     dagelijks:
-      "Je gebruikt AI al dagelijks, en je eigen project verdient meer dan losse chats. In 2027 maakt Grok Bot het verschil door een ploeg te laten werken aan jouw idee. Jij bewaakt smaak, ritme en keuzes. De bots doen het uitzoekwerk en de opvolging die anders blijft liggen.",
+      "Je bent al bezig met iets van jezelf, en dat verdient meer dan losse avonden. In 2027 maakt een vast moment het verschil. Jij houdt de smaak. Het ritme houdt het levend.",
   },
   rust: {
     nieuw:
-      "Je zoekt rust en balans, en AI klinkt misschien als nog meer drukte. In 2027 kan het net omgekeerd werken. Als Grok Bot het herhaalwerk overneemt, blijft er ruimte over voor wat jij zelf wilt doen. Geen extra lawaai. Wel minder open eindjes in je hoofd.",
+      "Je zoekt rust, en het nieuwe jaar klinkt misschien alweer als drukte. In 2027 kan het omgekeerd. Als je één zorg eerder neerlegt, blijft er ruimte over voor wat je zelf wilt. Geen extra lawaai. Wel minder open eindjes.",
     geprobeerd:
-      "Je hebt AI geprobeerd, en het voelde soms als nog een taak erbij. In 2027 wordt rust het resultaat van beter uitbesteden. Grok Bot kan terugkerend werk opnemen, zodat jij niet alles zelf blijft dragen. Balans komt niet van harder lopen. Die komt van minder zelf moeten vasthouden.",
+      "Je hebt rust al eens geprobeerd, en het voelde soms als nog een taak. In 2027 wordt rust het resultaat van minder vasthouden. Een avond zonder plannen is geen luiheid. Het is onderhoud.",
     dagelijks:
-      "Je gebruikt AI al dagelijks, en toch blijft je hoofd vol. In 2027 maakt Grok Bot het verschil als je bots laat afronden in plaats van jou te laten bijsturen bij elke zin. Jij houdt de koers. Zij houden de lijst. Dat is rust met een ruggengraat.",
+      "Je bewaakt je rust al, en toch blijft je hoofd soms vol. In 2027 helpt het om de dag vroeger af te sluiten. Jij houdt de koers. De avond mag van jou blijven.",
   },
 };
 
 const WEEK_ONE: Record<Focus, Record<Houding, string>> = {
   tijd: {
-    nieuw: "Kies één terugkerende taak van deze week, bijvoorbeeld je inbox van maandagochtend, en laat Grok Bot daar een eerste opruimvoorstel voor maken. Jij keurt goed of bij.",
-    geprobeerd: "Zet één vaste opdracht klaar voor volgende week: elke maandag een kort overzicht van wat blijft liggen. Laat Grok Bot dat overzicht maken, en gebruik het echt.",
-    dagelijks: "Schrap één taak die je nog zelf doet uit gewoonte, en geef die deze week volledig aan een bot. Kijk vrijdag wat het je opleverde.",
+    nieuw: "Kies één avond deze week zonder verplichtingen, en hou die vrij alsof het een afspraak is.",
+    geprobeerd: "Zet één vast moment in je agenda voor iets dat je graag doet, en laat het niet wegduwen.",
+    dagelijks: "Schrap één ding dat je uit gewoonte blijft doen, en kijk vrijdag of de week lichter werd.",
   },
   job: {
-    nieuw: "Neem één werkstuk van volgende week, een mail of een voorbereiding, en laat Grok Bot een eerste versie maken. Jij maakt er jouw versie van.",
-    geprobeerd: "Kies één overleg van volgende week en laat Grok Bot de voorbereiding doen: context, open vragen, een kort voorstel. Jij gaat scherper de meeting in.",
-    dagelijks: "Geef één lopend dossier deze week uit handen: opvolging, samenvatting en volgende stap. Jij beslist alleen waar het knelt.",
+    nieuw: "Schrijf op wat je werk dit jaar aangenamer zou maken, en deel één zin daarvan met iemand die je vertrouwt.",
+    geprobeerd: "Kies één taak die je energie geeft, en geef die deze week voorrang.",
+    dagelijks: "Stop één keer op tijd, ook als er nog iets blijft liggen.",
   },
   project: {
-    nieuw: "Schrijf in vijf zinnen wat je project moet worden, en vraag Grok Bot om drie concrete stappen voor de komende zeven dagen. Kies er één en doe die.",
-    geprobeerd: "Laat Grok Bot deze week een eenvoudig projectbord maken: wat klaar is, wat vastzit, wat maandag eerst komt. Werk alleen aan die eerste stap.",
-    dagelijks: "Geef je project deze week een vaste bot-opdracht: elke woensdag een stand van zaken en één voorstel. Jij houdt de smaak, de bot houdt het ritme.",
+    nieuw: "Schrijf in vijf zinnen wat je eigen ding moet worden, en doe deze week de kleinste eerste stap.",
+    geprobeerd: "Leg je project deze week opnieuw op tafel, en werk alleen aan de eerste open stap.",
+    dagelijks: "Geef je project een vast uur, en hou je aan dat uur.",
   },
   rust: {
-    nieuw: "Kies één ding dat je 's avonds nog in je hoofd meedraagt, en laat Grok Bot daar een korte afsluitnota van maken. Lees ze, en laat de rest liggen.",
-    geprobeerd: "Zet deze week één terugkerende zorgtaak bij Grok Bot, zoals herinneringen of een weekafsluiter. Kijk of je hoofd 's avonds iets lichter is.",
-    dagelijks: "Spreek met jezelf af dat je na 19 uur geen losse AI-vragen meer stelt. Laat Grok Bot overdag afronden, en hou de avond vrij.",
+    nieuw: "Kies één zorg die je 's avonds meedraagt, schrijf ze op, en laat de rest tot morgen.",
+    geprobeerd: "Plan één leeg moment deze week, zonder telefoon en zonder inhaalwerk.",
+    dagelijks: "Spreek met jezelf af dat de avond na een bepaald uur van jou is.",
   },
 };
 
 const GROEP_CLOSE: Record<Groep, string> = {
-  vrienden: "Ik zeg dit als iemand die je kent: begin klein, maar begin.",
-  kennissen: "Geen grote belofte. Wel een eerlijke uitnodiging om het zelf te proberen.",
-  zakelijk: "Zakelijk blijft het eenvoudig: wie werk leert uitbesteden, houdt voorsprong.",
+  vrienden: "Ik zeg dit als iemand die je graag ziet: begin klein, maar begin.",
+  kennissen: "Geen grote belofte. Wel een warme wens om het jaar zacht te beginnen.",
+  zakelijk: "We kennen elkaar van het werk, en toch wens ik je vooral een jaar met goesting.",
 };
 
 export type PredictionInput = {
@@ -99,6 +99,12 @@ export type PredictionText = {
   blocks: { title: string; text: string }[];
 };
 
+const BLOCK_TITLES = [
+  "Wat de glazen bol ziet",
+  "Waar 2027 voor jou over kan gaan",
+  "Een kleine stap in de eerste week",
+] as const;
+
 export function composePrediction(input: PredictionInput): PredictionText {
   const naam = cleanName(input.naam) || "vriend";
   const groep = input.groep && isGroep(input.groep) ? input.groep : "kennissen";
@@ -108,15 +114,15 @@ export function composePrediction(input: PredictionInput): PredictionText {
 
   const blocks = [
     {
-      title: "Wat de glazen bol ziet",
+      title: BLOCK_TITLES[0],
       text: `${naam}, ${JACKPOT_OPEN[jackpot].charAt(0).toLowerCase()}${JACKPOT_OPEN[jackpot].slice(1)}`,
     },
     {
-      title: "Waar AI & Grok Bot in 2027 jouw verschil maken",
+      title: BLOCK_TITLES[1],
       text: FOCUS_BODY[focus][houding],
     },
     {
-      title: "Jouw eerste stap in week 1",
+      title: BLOCK_TITLES[2],
       text: `${WEEK_ONE[focus][houding]} ${GROEP_CLOSE[groep]}`,
     },
   ];
@@ -125,7 +131,7 @@ export function composePrediction(input: PredictionInput): PredictionText {
   if (wordCount(blocks.map((block) => block.text).join(" ")) < 120) {
     blocks[1] = {
       ...blocks[1],
-      text: `${blocks[1].text} Iedereen die met AI aan de slag gaat, wint. Niet omdat de machine het werk overneemt, wel omdat jij leert kiezen wat je uit handen geeft.`,
+      text: `${blocks[1].text} Een goed jaar begint zelden met een groot plan. Het begint met één ding dat je echt wilt doen, en met mensen die je daarin graag ziet.`,
     };
     body = blocks.map((block) => `${block.title}\n${block.text}`).join("\n\n");
   }
@@ -146,7 +152,7 @@ export async function enrichPrediction(
   if (!xai && !openai) return base;
 
   const naam = cleanName(input.naam) || "vriend";
-  const prompt = `Herschrijf deze Vlaamse 2027-voorspelling. Houd dezelfde drie bloktitels. Tussen 120 en 150 woorden in de lopende tekst. Warm, licht ondeugend, geen marketingtaal. Gebruik de naam ${naam}. Behoud de inhoud.
+  const prompt = `Herschrijf deze Vlaamse 2027-voorspelling. Houd dezelfde drie bloktitels. Tussen 120 en 150 woorden in de lopende tekst. Warm, vriendschappelijk, geen verkooptaal. Gebruik de naam ${naam}. Behoud de inhoud.
 ${base.body}`;
 
   try {
@@ -193,20 +199,15 @@ ${base.body}`;
 }
 
 function parseBlocks(content: string): { title: string; text: string }[] | null {
-  const titles = [
-    "Wat de glazen bol ziet",
-    "Waar AI & Grok Bot in 2027 jouw verschil maken",
-    "Jouw eerste stap in week 1",
-  ];
   const blocks: { title: string; text: string }[] = [];
-  for (let i = 0; i < titles.length; i += 1) {
-    const start = content.indexOf(titles[i]);
+  for (let i = 0; i < BLOCK_TITLES.length; i += 1) {
+    const start = content.indexOf(BLOCK_TITLES[i]);
     if (start < 0) return null;
-    const from = start + titles[i].length;
-    const next = i < titles.length - 1 ? content.indexOf(titles[i + 1], from) : content.length;
+    const from = start + BLOCK_TITLES[i].length;
+    const next = i < BLOCK_TITLES.length - 1 ? content.indexOf(BLOCK_TITLES[i + 1], from) : content.length;
     const text = content.slice(from, next < 0 ? content.length : next).replace(/^[:\s]+/, "").trim();
     if (!text) return null;
-    blocks.push({ title: titles[i], text });
+    blocks.push({ title: BLOCK_TITLES[i], text });
   }
   return blocks;
 }

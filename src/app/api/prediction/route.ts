@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   const focus = typeof payload.focus === "string" && isFocus(payload.focus) ? payload.focus : "";
   const houding = typeof payload.houding === "string" && isHouding(payload.houding) ? payload.houding : "";
   if (!jackpot || !focus || !houding) {
-    return json({ error: "Kies eerst je jackpot, je focus en je AI-houding." }, 400);
+    return json({ error: "Kies eerst je jackpot, je focus en hoe je het jaar ingaat." }, 400);
   }
 
   const base = composePrediction({ naam, groep, jackpot, focus, houding });
@@ -39,5 +39,6 @@ export async function POST(request: Request) {
   return json({
     id,
     teaser: prediction.teaser,
+    body: prediction.body,
   });
 }

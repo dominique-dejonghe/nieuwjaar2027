@@ -1,6 +1,6 @@
 import { cleanEmail, cleanName, isEmail, isFocus, isGroep, isHouding, isJackpot } from "@/lib/campaign";
 import { sql } from "@/lib/db";
-import { json, rateLimit, refuseCrossSite, webhookTarget } from "@/lib/guard";
+import { json, rateLimit, refuseCrossSite } from "@/lib/guard";
 
 export const dynamic = "force-dynamic";
 
@@ -55,28 +55,6 @@ export async function POST(request: Request) {
      values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
     [crypto.randomUUID(), email, naam, groep, jackpot, focus, houding, predictionId, true],
   );
-
-  const target = webhookTarget();
-  if (target) {
-    try {
-      await fetch(target, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          email,
-          naam,
-          groep,
-          jackpot,
-          focus,
-          houding,
-          source: "nieuwjaar-2027",
-        }),
-        redirect: "error",
-      });
-    } catch {
-      // De voorspelling blijft open, ook als Systeme even niet bereikbaar is.
-    }
-  }
 
   return json({
     ok: true,
