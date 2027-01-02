@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { JACKPOT_COPY, JACKPOTS, type Jackpot, type ReelSymbol } from "@/lib/campaign";
+import { NEW_YEAR_WISHES } from "@/lib/wishes";
 import {
   easeRatchet,
   playJackpot,
@@ -26,8 +27,10 @@ const STRIP_STEPS = 16;
 const SPIN_MS = [1180, 1580, 2040];
 
 export function SlotMachine({
+  naam,
   onJackpot,
 }: {
+  naam: string;
   onJackpot: (jackpot: Jackpot) => void;
 }) {
   const [spinning, setSpinning] = useState(false);
@@ -40,6 +43,8 @@ export function SlotMachine({
   const [reels, setReels] = useState<ReelSymbol[]>(REEL_IDLE);
   const [strips, setStrips] = useState<ReelSymbol[][]>([[], [], []]);
   const [result, setResult] = useState<Jackpot | null>(null);
+  const [wish, setWish] = useState("");
+  const wishBag = useRef<number[]>([]);
   const [burst, setBurst] = useState(0);
   const [muted, setMuted] = useState(false);
   const [audioReady, setAudioReady] = useState(true);
@@ -56,6 +61,15 @@ export function SlotMachine({
     setMuted(next);
     setSlotMuted(next);
     if (!next) unlockSlotAudio();
+  }
+
+  function nextWish(): string {
+    if (wishBag.current.length === 0) {
+      wishBag.current = NEW_YEAR_WISHES.map((_, index) => index);
+    }
+    const pick = Math.floor(Math.random() * wishBag.current.length);
+    const [index] = wishBag.current.splice(pick, 1);
+    return NEW_YEAR_WISHES[index] ?? NEW_YEAR_WISHES[0];
   }
 
   function spin() {
@@ -97,6 +111,7 @@ export function SlotMachine({
           playJackpot(jackpot === "grote");
           setSpinning(false);
           setResult(jackpot);
+          setWish(nextWish());
           setBurst((value) => value + 1);
           onJackpot(jackpot);
         }
@@ -108,7 +123,7 @@ export function SlotMachine({
     <section className="machine-wrap" aria-labelledby="machine-title">
       <p className="kicker">De 2027-kersenautomaat</p>
       <h2 id="machine-title">Draai voor 2027</h2>
-      <p className="lede">Iedereen die met AI aan de slag gaat, wint. Deze automaat liegt daar niet over.</p>
+      <p className="lede">Iedereen wint. Draai, en kijk welke jackpot 2027 voor jou klaarzet.</p>
 
       <div className="cabinet-stage" data-pulled={pulled ? "true" : "false"}>
         <img
@@ -192,10 +207,16 @@ export function SlotMachine({
       ) : null}
 
       {result ? (
-        <p className="bridge">
-          Leuk om 2027 meteen met een jackpot te beginnen — maar echte winst komt niet uit een fruitautomaat.
-          Wil je het verschil maken, dan ga je aan de slag moeten met AI.
-        </p>
+        <div className="wish-note" role="status">
+          <p className="kicker">Mijn wens voor jou</p>
+          {naam ? <p className="wish-to">Voor jou, {naam}</p> : null}
+          <p className="wish-text">{wish}</p>
+          <p className="wish-invite">Zit je ergens vast met AI? Stuur me gerust iets, ik help je graag op weg.</p>
+          <a className="primary" href="mailto:dominique@pensato.org?subject=Hulp%20met%20AI">
+            Stuur me iets
+          </a>
+          <p className="wish-mail">dominique@pensato.org</p>
+        </div>
       ) : null}
 
       {burst > 0 ? <Confetti key={burst} /> : null}

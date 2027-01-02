@@ -22,27 +22,27 @@ export const JACKPOT_COPY: Record<
   },
   versneller: {
     symbols: ["cherries", "cherries", "star"],
-    title: "AI-Versneller Jackpot",
-    line: "Twee kersen en een duw in de rug: met AI win je elke week uren terug.",
+    title: "Sterren-Jackpot",
+    line: "Twee kersen en een ster: 2027 mag gerust een beetje stralen.",
   },
   doorbraak: {
     symbols: ["cherries", "cherries", "bolt"],
-    title: "Doorbraak-Jackpot",
-    line: "Snelle start: één slimme gewoonte met Grok Bot zet heel 2027 in beweging.",
+    title: "Vonken-Jackpot",
+    line: "Twee kersen en een vonk: één klein voornemen zet het jaar in beweging.",
   },
 };
 
 export const FOCUS_LABEL: Record<Focus, string> = {
-  tijd: "Tijd winnen",
-  job: "Sterker in mijn job",
-  project: "Eigen project",
-  rust: "Rust & balans",
+  tijd: "Tijd voor wat telt",
+  job: "Werk met goesting",
+  project: "Iets eigens",
+  rust: "Rust en goesting",
 };
 
 export const HOUDING_LABEL: Record<Houding, string> = {
-  nieuw: "Nog niet mee bezig",
-  geprobeerd: "Wat geprobeerd",
-  dagelijks: "Gebruik het dagelijks",
+  nieuw: "Nog zoekende",
+  geprobeerd: "Al wat in beweging",
+  dagelijks: "Volop bezig",
 };
 
 export function isGroep(value: string): value is Groep {

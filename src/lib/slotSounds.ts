@@ -136,6 +136,15 @@ export function playReelStop(index: number) {
   });
 }
 
+export function playCoinDrop() {
+  withAudio((audio) => {
+    tone(audio, 1480, 0.08, 0.05, "triangle");
+    tone(audio, 980, 0.12, 0.04, "sine", 0.05);
+    noiseBurst(audio, 0.06, 0.08, 1600, 0.12);
+    tone(audio, 220, 0.16, 0.08, "sine", 0.16);
+  });
+}
+
 export function playJackpot(threeCherries: boolean) {
   withAudio((audio) => {
     const notes = threeCherries
