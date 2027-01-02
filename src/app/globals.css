@@ -54,11 +54,11 @@ a { color: inherit; }
   z-index: 1;
   width: min(1080px, calc(100% - 32px));
   margin: 0 auto;
-  padding: 28px 0 64px;
+  padding: 10px 0 40px;
 }
 
 .kicker {
-  margin: 0 0 10px;
+  margin: 0 0 4px;
   color: var(--gold-bright);
   font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.78rem;
@@ -77,21 +77,25 @@ h1, h2, h3 {
   text-wrap: balance;
 }
 
-h1 { margin: 0 0 16px; font-size: clamp(2.3rem, 8vw, 4.4rem); font-weight: 700; line-height: 1.05; }
+h1 { margin: 0 0 6px; font-size: clamp(1.28rem, 2.4vw, 1.85rem); font-weight: 700; line-height: 1.12; }
 h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 5vw, 2.7rem); line-height: 1.1; }
 h3 { margin: 0 0 8px; font-size: 1.45rem; line-height: 1.15; }
 
 .lede, .bridge, .voice-text, .prediction p, .teaser p, .win-banner p {
   max-width: 62ch;
+  margin-top: 0;
+  margin-bottom: 0;
   color: #efe8dc;
-  line-height: 1.6;
+  line-height: 1.45;
   text-wrap: pretty;
 }
 
 .hero {
   display: grid;
-  gap: 28px;
-  padding: 12px 0 36px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px 16px;
+  align-items: center;
+  padding: 0 0 4px;
 }
 
 .portrait {
@@ -112,9 +116,9 @@ h3 { margin: 0 0 8px; font-size: 1.45rem; line-height: 1.15; }
     0 18px 40px rgba(0, 0, 0, 0.45);
 }
 .portrait-ring {
-  width: 184px;
-  height: 184px;
-  padding: 5px;
+  width: 72px;
+  height: 72px;
+  padding: 3px;
 }
 .portrait img,
 .voice-portrait,
@@ -128,17 +132,17 @@ h3 { margin: 0 0 8px; font-size: 1.45rem; line-height: 1.15; }
   border: 3px solid #131211;
 }
 .portrait figcaption {
-  margin-top: 12px;
+  margin-top: 4px;
   color: var(--gold-bright);
   font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
-  font-size: 0.78rem;
+  font-size: 0.62rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .name-form, .lead-form, .soleil, .voice-card, .machine-wrap {
-  margin-top: 28px;
+  margin-top: 6px;
 }
 
 .name-form label, .lead-form label, legend {
@@ -275,8 +279,8 @@ legend {
 .cabinet-stage {
   position: relative;
   overflow: hidden;
-  width: min(100%, 980px);
-  margin: 18px auto 0;
+  width: min(100%, 980px, calc((100svh - 220px) * 16 / 9));
+  margin: 6px auto 0;
   aspect-ratio: 16 / 9;
   background: #08101c;
 }
@@ -472,12 +476,12 @@ legend {
   align-items: center;
   justify-content: center;
   gap: 10px;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 .spin-btn {
   display: block;
   width: min(100%, 420px);
-  min-height: 52px;
+  min-height: 44px;
   margin: 0;
   border: 0;
   border-radius: 999px;
@@ -619,18 +623,27 @@ legend {
     align-items: center;
   }
   .portrait { justify-self: end; }
-  .portrait-ring { width: 248px; height: 248px; }
+  .portrait-ring { width: 84px; height: 84px; }
   .choices { grid-template-columns: 1fr 1fr; }
   .name-row { grid-template-columns: 1fr auto; }
 }
 
 @media (max-width: 859px) {
-  .portrait { justify-self: center; }
+  .portrait { justify-self: end; }
+  .hero .lede { font-size: 0.92rem; line-height: 1.4; }
+}
+
+@media (max-height: 700px) {
+  .page { padding-top: 6px; }
+  h1 { font-size: 1.2rem; }
+  .hero { gap: 8px 10px; }
+  .portrait-ring { width: 64px; height: 64px; }
+  .cabinet-stage { width: min(100%, 980px, calc((100svh - 200px) * 16 / 9)); }
 }
 
 @media (max-width: 640px) {
   .voice-head, .soleil-head { align-items: flex-start; }
-  .cabinet-stage { width: 100%; }
+  .cabinet-stage { width: min(100%, calc((100svh - 280px) * 16 / 9)); }
 }
 
 @media (max-width: 420px) {
