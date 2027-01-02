@@ -2,7 +2,7 @@
 
 Persoonlijke nieuwjaarspagina van Dominique Dejonghe. De site draait om de kersenautomaat.
 
-Bezoekers openen een link zoals `/?naam=Jan`. Oude links met `?id=` blijven werken als naam. Na de jackpot verschijnt een korte nieuwjaarswens.
+Bezoekers openen een link zoals `/?naam=Jan`. Oude links met `?id=` blijven werken als naam. Na elke jackpot verschijnt een andere korte nieuwjaarswens, zonder herhaling tot de reeks rond is.
 
 ## Lokaal
 

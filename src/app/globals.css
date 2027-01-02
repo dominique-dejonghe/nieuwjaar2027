@@ -382,11 +382,23 @@ legend {
   border-radius: 16px;
   background: linear-gradient(180deg, rgba(241, 210, 135, 0.12), rgba(19, 18, 17, 0.72));
 }
-.wish-note p:last-child {
-  margin: 0;
+.wish-note p {
   max-width: 62ch;
   color: #efe8dc;
   line-height: 1.6;
+}
+.wish-invite {
+  margin: 14px 0 12px;
+}
+.wish-note .primary {
+  margin-top: 4px;
+}
+.wish-mail {
+  margin: 10px 0 0;
+  color: var(--gold-bright);
+  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
 }
 .wish-form, .inbox-list {
   display: grid;

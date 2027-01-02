@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { JACKPOT_COPY, JACKPOTS, type Jackpot, type ReelSymbol } from "@/lib/campaign";
+import { NEW_YEAR_WISHES, wishFor } from "@/lib/wishes";
 import {
   easeRatchet,
   playJackpot,
@@ -42,6 +43,8 @@ export function SlotMachine({
   const [reels, setReels] = useState<ReelSymbol[]>(REEL_IDLE);
   const [strips, setStrips] = useState<ReelSymbol[][]>([[], [], []]);
   const [result, setResult] = useState<Jackpot | null>(null);
+  const [wish, setWish] = useState("");
+  const wishBag = useRef<number[]>([]);
   const [burst, setBurst] = useState(0);
   const [muted, setMuted] = useState(false);
   const [audioReady, setAudioReady] = useState(true);
@@ -58,6 +61,15 @@ export function SlotMachine({
     setMuted(next);
     setSlotMuted(next);
     if (!next) unlockSlotAudio();
+  }
+
+  function nextWish(): string {
+    if (wishBag.current.length === 0) {
+      wishBag.current = NEW_YEAR_WISHES.map((_, index) => index);
+    }
+    const pick = Math.floor(Math.random() * wishBag.current.length);
+    const [index] = wishBag.current.splice(pick, 1);
+    return NEW_YEAR_WISHES[index] ?? NEW_YEAR_WISHES[0];
   }
 
   function spin() {
@@ -99,6 +111,7 @@ export function SlotMachine({
           playJackpot(jackpot === "grote");
           setSpinning(false);
           setResult(jackpot);
+          setWish(nextWish());
           setBurst((value) => value + 1);
           onJackpot(jackpot);
         }
@@ -196,12 +209,12 @@ export function SlotMachine({
       {result ? (
         <div className="wish-note" role="status">
           <p className="kicker">Mijn wens voor jou</p>
-          <p>
-            {naam
-              ? `${naam}, ik wens je een jaar met goesting, goeie mensen en een beetje geluk.`
-              : "Ik wens je een jaar met goesting, goeie mensen en een beetje geluk."}{" "}
-            Dat je mag doen wat je graag doet, en dat er volk rond je blijft dat je graag ziet.
-          </p>
+          <p className="wish-text">{wishFor(naam, wish)}</p>
+          <p className="wish-invite">Zit je ergens vast met AI? Stuur me gerust iets, ik help je graag op weg.</p>
+          <a className="primary" href="mailto:dominique@pensato.org?subject=Hulp%20met%20AI">
+            Stuur me iets
+          </a>
+          <p className="wish-mail">dominique@pensato.org</p>
         </div>
       ) : null}
 
