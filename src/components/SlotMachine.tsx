@@ -82,6 +82,8 @@ export function SlotMachine({
   const [wish, setWish] = useState("");
   const wishBag = useRef<number[]>([]);
   const lockedLine = useRef(0);
+  const wishNote = useRef<HTMLDivElement>(null);
+  const scrollToWish = useRef(false);
   const [burst, setBurst] = useState(0);
   const [muted, setMuted] = useState(false);
   const [audioReady, setAudioReady] = useState(true);
@@ -113,6 +115,13 @@ export function SlotMachine({
     setReady(true);
     return () => stopRatchet();
   }, [onJackpot, resetSpin]);
+
+  useEffect(() => {
+    if (!result || !scrollToWish.current) return;
+    scrollToWish.current = false;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    wishNote.current?.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+  }, [result, wish]);
 
   function toggleSound() {
     const next = !muted;
@@ -183,6 +192,7 @@ export function SlotMachine({
           stopRatchet();
           playJackpot(jackpot === "grote");
           setSpinning(false);
+          scrollToWish.current = true;
           setResult(jackpot);
           const chosenWish = nextWish();
           setWish(chosenWish);
@@ -196,9 +206,7 @@ export function SlotMachine({
 
   return (
     <section className="machine-wrap" aria-labelledby="machine-title">
-      <p className="kicker">De 2027-jackpot</p>
-      <h2 id="machine-title">Probeer de jackpot</h2>
-      <p className="lede">Iedereen wint. Draai, en kijk wat 2027 voor jou klaarzet.</p>
+      <p className="kicker" id="machine-title">De 2027-jackpot</p>
 
       <div className="cabinet-stage" data-pulled={pulled ? "true" : "false"} data-shake={shake ? "true" : "false"}>
         <img
@@ -288,7 +296,7 @@ export function SlotMachine({
       ) : null}
 
       {result ? (
-        <div className="wish-note" role="status">
+        <div className="wish-note" role="status" ref={wishNote}>
           <p className="kicker">Mijn wens voor jou</p>
           {naam ? <p className="wish-to">Voor jou, {naam}</p> : null}
           <p className="wish-text">{wish}</p>

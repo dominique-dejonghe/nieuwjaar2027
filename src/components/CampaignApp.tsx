@@ -32,8 +32,7 @@ export function CampaignApp({
           <p className="kicker">Eindejaar 2026 · Nieuwjaar 2027</p>
           <h1>{greeting}</h1>
           <p className="lede">
-            {GROEP_LINE[initialGroep]} Probeer de jackpot. Iedereen wint, en daarna lees je mijn wens
-            voor jou.
+            {GROEP_LINE[initialGroep]} Probeer de jackpot. Iedereen wint, en daarna lees je mijn wens voor jou.
           </p>
         </div>
         <figure className="portrait">
