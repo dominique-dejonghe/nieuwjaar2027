@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { JACKPOT_COPY, JACKPOTS, type Jackpot, type ReelSymbol } from "@/lib/campaign";
-import { NEW_YEAR_WISHES, wishFor } from "@/lib/wishes";
+import { NEW_YEAR_WISHES } from "@/lib/wishes";
 import {
   easeRatchet,
   playJackpot,
@@ -209,7 +209,8 @@ export function SlotMachine({
       {result ? (
         <div className="wish-note" role="status">
           <p className="kicker">Mijn wens voor jou</p>
-          <p className="wish-text">{wishFor(naam, wish)}</p>
+          {naam ? <p className="wish-to">Voor jou, {naam}</p> : null}
+          <p className="wish-text">{wish}</p>
           <p className="wish-invite">Zit je ergens vast met AI? Stuur me gerust iets, ik help je graag op weg.</p>
           <a className="primary" href="mailto:dominique@pensato.org?subject=Hulp%20met%20AI">
             Stuur me iets
