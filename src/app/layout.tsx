@@ -21,16 +21,17 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Geen standaard nieuwjaarskaart — Dominique Dejonghe",
+  title: "Een nieuwjaarsgroet van Dominique",
   description:
-    "Een persoonlijke nieuwjaarsgroet van Dominique Dejonghe voor vrienden en kennissen.",
+    "Draai de kersenautomaat van Dominique Dejonghe. Iedereen wint, en daarna lees je zijn wens.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="nl-BE" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <head>
-        <meta property="og:title" content="Nieuwjaarscampagne 2027" />
+        <meta property="og:title" content="Een nieuwjaarsgroet van Dominique" />
+        <meta property="og:description" content="Draai de kersenautomaat. Iedereen wint, en daarna lees je mijn wens." />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />

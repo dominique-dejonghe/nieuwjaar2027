@@ -1,5 +1,5 @@
 import { CampaignApp } from "@/components/CampaignApp";
-import { cleanEmail, cleanName, isEmail, isGroep } from "@/lib/campaign";
+import { cleanName, isGroep } from "@/lib/campaign";
 
 export const dynamic = "force-dynamic";
 
@@ -12,10 +12,8 @@ export default async function Page({
   const naam = cleanName(first(params.naam) || first(params.id));
   const groepRaw = first(params.groep).toLowerCase();
   const groep = isGroep(groepRaw) ? groepRaw : "";
-  const emailRaw = cleanEmail(first(params.email));
-  const email = isEmail(emailRaw) ? emailRaw : "";
 
-  return <CampaignApp initialName={naam} initialGroep={groep} initialEmail={email} />;
+  return <CampaignApp initialName={naam} initialGroep={groep} />;
 }
 
 function first(value: string | string[] | undefined): string {

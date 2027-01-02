@@ -375,8 +375,18 @@ legend {
   background: rgba(225, 29, 72, 0.12);
 }
 
-.wish-form-wrap, .wish-thanks, .wishes-wall, .inbox-page {
-  margin-top: 28px;
+.wish-note {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid rgba(212, 168, 79, 0.45);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(241, 210, 135, 0.12), rgba(19, 18, 17, 0.72));
+}
+.wish-note p:last-child {
+  margin: 0;
+  max-width: 62ch;
+  color: #efe8dc;
+  line-height: 1.6;
 }
 .wish-form, .inbox-list {
   display: grid;
