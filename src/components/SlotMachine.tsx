@@ -7,6 +7,7 @@ import {
   easeRatchet,
   playJackpot,
   playLeverClunk,
+  playLockedNudge,
   playReelStop,
   setSlotMuted,
   slotAudioAvailable,
@@ -25,12 +26,47 @@ const REEL_BAYS = [
 ] as const;
 const STRIP_STEPS = 16;
 const SPIN_MS = [1180, 1580, 2040];
+const SPIN_KEY = "nieuwjaar2027-spin";
+const LOCKED_LINES = [
+  "Eén keer per jaar, hé. Anders wordt het gokken.",
+  "Probeer maar, de hendel is op vakantie tot 2028.",
+  "Je hebt je geluk al binnen. Laat nog iets over voor de anderen!",
+  "Zelfs AI kan deze hendel geen tweede keer overhalen.",
+  "Volhouden is goed, maar niet bij deze jackpot.",
+];
+
+type SavedSpin = {
+  jackpot: Jackpot;
+  wish: string;
+};
+
+function readSavedSpin(): SavedSpin | null {
+  try {
+    const raw = window.localStorage.getItem(SPIN_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SavedSpin;
+    if (!JACKPOTS.includes(parsed.jackpot) || typeof parsed.wish !== "string" || !parsed.wish) return null;
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+function writeSavedSpin(spin: SavedSpin) {
+  try {
+    window.localStorage.setItem(SPIN_KEY, JSON.stringify(spin));
+  } catch {
+    // De draai blijft zichtbaar, ook als de browser niets wil bewaren.
+  }
+}
 
 export function SlotMachine({
   naam,
+  resetSpin = false,
   onJackpot,
 }: {
   naam: string;
+  resetSpin?: boolean;
   onJackpot: (jackpot: Jackpot) => void;
 }) {
   const [spinning, setSpinning] = useState(false);
@@ -45,16 +81,38 @@ export function SlotMachine({
   const [result, setResult] = useState<Jackpot | null>(null);
   const [wish, setWish] = useState("");
   const wishBag = useRef<number[]>([]);
+  const lockedLine = useRef(0);
   const [burst, setBurst] = useState(0);
   const [muted, setMuted] = useState(false);
   const [audioReady, setAudioReady] = useState(true);
+  const [lockedNote, setLockedNote] = useState("");
+  const [shake, setShake] = useState(false);
+  const [ready, setReady] = useState(false);
 
   const idleReady = useMemo(() => reelState.every((state) => state !== "spinning"), [reelState]);
 
   useEffect(() => {
     setAudioReady(slotAudioAvailable());
+    if (resetSpin) {
+      try {
+        window.localStorage.removeItem(SPIN_KEY);
+      } catch {
+        // Zonder opslag kan er sowieso opnieuw gedraaid worden.
+      }
+      setReady(true);
+      return () => stopRatchet();
+    }
+    const saved = readSavedSpin();
+    if (saved) {
+      setResult(saved.jackpot);
+      setWish(saved.wish);
+      setReels([...JACKPOT_COPY[saved.jackpot].symbols]);
+      setReelState(["stopped", "stopped", "stopped"]);
+      onJackpot(saved.jackpot);
+    }
+    setReady(true);
     return () => stopRatchet();
-  }, []);
+  }, [onJackpot, resetSpin]);
 
   function toggleSound() {
     const next = !muted;
@@ -72,8 +130,23 @@ export function SlotMachine({
     return NEW_YEAR_WISHES[index] ?? NEW_YEAR_WISHES[0];
   }
 
+  function refuseSecondSpin() {
+    unlockSlotAudio();
+    playLockedNudge();
+    const line = LOCKED_LINES[lockedLine.current % LOCKED_LINES.length] ?? LOCKED_LINES[0];
+    lockedLine.current += 1;
+    setLockedNote(line);
+    setShake(true);
+    window.setTimeout(() => setShake(false), 460);
+  }
+
   function spin() {
     if (spinning || !idleReady) return;
+    if (result) {
+      refuseSecondSpin();
+      return;
+    }
+    if (!ready) return;
     unlockSlotAudio();
     playLeverClunk();
     startRatchet();
@@ -111,7 +184,9 @@ export function SlotMachine({
           playJackpot(jackpot === "grote");
           setSpinning(false);
           setResult(jackpot);
-          setWish(nextWish());
+          const chosenWish = nextWish();
+          setWish(chosenWish);
+          writeSavedSpin({ jackpot, wish: chosenWish });
           setBurst((value) => value + 1);
           onJackpot(jackpot);
         }
@@ -121,15 +196,15 @@ export function SlotMachine({
 
   return (
     <section className="machine-wrap" aria-labelledby="machine-title">
-      <p className="kicker">De 2027-kersenautomaat</p>
-      <h2 id="machine-title">Draai voor 2027</h2>
-      <p className="lede">Iedereen wint. Draai, en kijk welke jackpot 2027 voor jou klaarzet.</p>
+      <p className="kicker">De 2027-jackpot</p>
+      <h2 id="machine-title">Probeer de jackpot</h2>
+      <p className="lede">Iedereen wint. Draai, en kijk wat 2027 voor jou klaarzet.</p>
 
-      <div className="cabinet-stage" data-pulled={pulled ? "true" : "false"}>
+      <div className="cabinet-stage" data-pulled={pulled ? "true" : "false"} data-shake={shake ? "true" : "false"}>
         <img
           className="cabinet-photo"
           src="/slot-cabinet.jpg"
-          alt="Goud-zwarte 2027-kersenautomaat"
+          alt="Goud-zwarte 2027-jackpot"
           width={1280}
           height={720}
         />
@@ -193,6 +268,12 @@ export function SlotMachine({
           <SpeakerIcon muted={muted || !audioReady} />
         </button>
       </div>
+
+      {lockedNote ? (
+        <p className="locked-note" role="status">
+          {lockedNote}
+        </p>
+      ) : null}
 
       {result ? (
         <div className="win-banner" role="status">

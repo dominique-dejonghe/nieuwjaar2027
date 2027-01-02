@@ -126,6 +126,14 @@ export function stopRatchet() {
   }
 }
 
+export function playLockedNudge() {
+  withAudio((audio) => {
+    tone(audio, 140, 0.08, 0.08, "square");
+    tone(audio, 90, 0.12, 0.06, "sine", 0.04);
+    noiseBurst(audio, 0.05, 0.05, 500, 0.02);
+  });
+}
+
 export function playReelStop(index: number) {
   withAudio((audio) => {
     tone(audio, 110 + index * 18, 0.14, 0.16, "sine");

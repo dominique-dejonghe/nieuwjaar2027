@@ -8,7 +8,7 @@ export const NEW_YEAR_WISHES = [
   "Ik wens je minder mails en meer terrasjes. Voor dat eerste kan AI helpen, voor het tweede reken ik op jou.",
   "Een smakelijk 2027! Vraag AI wat je met de restjes in je frigo kan maken, en nodig dan iemand uit.",
   "Dat je goede voornemens het dit jaar tot februari volhouden. AI kan je eraan herinneren, zonder te zagen.",
-  "Veel geluk in 2027. Deze automaat laat iedereen winnen, en met een beetje hulp van AI valt er nog meer te winnen.",
+  "Veel geluk in 2027. Iedereen wint hier, en met een beetje hulp van AI valt er nog meer te winnen.",
   "Een jaar vol verwondering gewenst. Probeer eens iets nieuws met AI, al was het maar om te zien wat er gebeurt.",
   "Dat je agenda in 2027 wat ademruimte krijgt. Laat AI het puzzelwerk doen en plan vooral meer tijd voor jezelf.",
   "Op een jaar waarin je weer iets bijleert. Met AI heb je een geduldige leraar die ook je tiende vraag beantwoordt.",
