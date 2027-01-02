@@ -12,8 +12,9 @@ export default async function Page({
   const naam = cleanName(first(params.naam) || first(params.id));
   const groepRaw = first(params.groep).toLowerCase();
   const groep = isGroep(groepRaw) ? groepRaw : "";
+  const reset = first(params.reset) === "1";
 
-  return <CampaignApp initialName={naam} initialGroep={groep} />;
+  return <CampaignApp initialName={naam} initialGroep={groep} resetSpin={reset} />;
 }
 
 function first(value: string | string[] | undefined): string {

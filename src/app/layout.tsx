@@ -23,7 +23,7 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "Een nieuwjaarsgroet van Dominique",
   description:
-    "Draai de kersenautomaat van Dominique Dejonghe. Iedereen wint, en daarna lees je zijn wens.",
+    "Probeer de jackpot van Dominique Dejonghe. Iedereen wint, en daarna lees je zijn wens.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="nl-BE" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
       <head>
         <meta property="og:title" content="Een nieuwjaarsgroet van Dominique" />
-        <meta property="og:description" content="Draai de kersenautomaat. Iedereen wint, en daarna lees je mijn wens." />
+        <meta property="og:description" content="Probeer de jackpot. Iedereen wint, en daarna lees je mijn wens." />
         <meta property="og:image" content="/og.jpg" />
         <meta property="og:image:type" content="image/jpeg" />
         <meta property="og:image:width" content="1200" />

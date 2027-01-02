@@ -298,6 +298,15 @@ legend {
 .cabinet-stage[data-pulled="true"] .cabinet-lever {
   box-shadow: 0 0 22px rgba(225, 29, 72, 0.55);
 }
+.cabinet-stage[data-shake="true"] {
+  animation: cabinet-shake 420ms ease;
+}
+.locked-note {
+  margin: 14px auto 0;
+  max-width: 62ch;
+  color: var(--gold-bright);
+  text-align: center;
+}
 
 .cabinet-reel {
   position: absolute;
@@ -589,6 +598,12 @@ legend {
   0%, 100% { height: 8px; }
   50% { height: 28px; }
 }
+@keyframes cabinet-shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-7px); }
+  50% { transform: translateX(7px); }
+  75% { transform: translateX(-4px); }
+}
 @keyframes cabinet-spin {
   from { transform: translateY(0); filter: blur(2.2px); }
   72% { filter: blur(0.8px); }
@@ -626,6 +641,7 @@ legend {
 @media (prefers-reduced-motion: reduce) {
   .wave[data-playing="true"] i,
   .cabinet-reel[data-state="spinning"] .cabinet-strip,
+  .cabinet-stage[data-shake="true"],
   .coin-drop,
   .confetti i { animation: none; }
 }

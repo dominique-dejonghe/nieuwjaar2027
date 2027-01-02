@@ -1,6 +1,6 @@
 # Nieuwjaarsgroet 2027
 
-Persoonlijke nieuwjaarspagina van Dominique Dejonghe. De site draait om de kersenautomaat.
+Persoonlijke nieuwjaarspagina van Dominique Dejonghe. De site draait om de jackpot.
 
 Bezoekers openen een link zoals `/?naam=Jan`. Oude links met `?id=` blijven werken als naam. Na elke jackpot verschijnt een andere korte nieuwjaarswens, zonder herhaling tot de reeks rond is.
 

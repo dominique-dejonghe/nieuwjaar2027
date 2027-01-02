@@ -14,9 +14,11 @@ const GROEP_LINE: Record<Groep | "", string> = {
 export function CampaignApp({
   initialName,
   initialGroep,
+  resetSpin = false,
 }: {
   initialName: string;
   initialGroep: Groep | "";
+  resetSpin?: boolean;
 }) {
   const naam = initialName;
   const [, setJackpot] = useState<Jackpot | "">("");
@@ -30,7 +32,7 @@ export function CampaignApp({
           <p className="kicker">Eindejaar 2026 · Nieuwjaar 2027</p>
           <h1>{greeting}</h1>
           <p className="lede">
-            {GROEP_LINE[initialGroep]} Draai de kersenautomaat. Iedereen wint, en daarna lees je mijn wens
+            {GROEP_LINE[initialGroep]} Probeer de jackpot. Iedereen wint, en daarna lees je mijn wens
             voor jou.
           </p>
         </div>
@@ -42,7 +44,7 @@ export function CampaignApp({
         </figure>
       </header>
 
-      <SlotMachine naam={naam} onJackpot={setJackpot} />
+      <SlotMachine naam={naam} resetSpin={resetSpin} onJackpot={setJackpot} />
 
       <footer className="footer">
         <p>Dominique Dejonghe · nieuwjaar 2027</p>
