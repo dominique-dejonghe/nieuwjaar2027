@@ -26,8 +26,10 @@ const STRIP_STEPS = 16;
 const SPIN_MS = [1180, 1580, 2040];
 
 export function SlotMachine({
+  naam,
   onJackpot,
 }: {
+  naam: string;
   onJackpot: (jackpot: Jackpot) => void;
 }) {
   const [spinning, setSpinning] = useState(false);
@@ -108,7 +110,7 @@ export function SlotMachine({
     <section className="machine-wrap" aria-labelledby="machine-title">
       <p className="kicker">De 2027-kersenautomaat</p>
       <h2 id="machine-title">Draai voor 2027</h2>
-      <p className="lede">Iedereen die met AI aan de slag gaat, wint. Deze automaat liegt daar niet over.</p>
+      <p className="lede">Iedereen wint. Draai, en kijk welke jackpot 2027 voor jou klaarzet.</p>
 
       <div className="cabinet-stage" data-pulled={pulled ? "true" : "false"}>
         <img
@@ -192,10 +194,15 @@ export function SlotMachine({
       ) : null}
 
       {result ? (
-        <p className="bridge">
-          Leuk om 2027 meteen met een jackpot te beginnen — maar echte winst komt niet uit een fruitautomaat.
-          Wil je het verschil maken, dan ga je aan de slag moeten met AI.
-        </p>
+        <div className="wish-note" role="status">
+          <p className="kicker">Mijn wens voor jou</p>
+          <p>
+            {naam
+              ? `${naam}, ik wens je een jaar met goesting, goeie mensen en een beetje geluk.`
+              : "Ik wens je een jaar met goesting, goeie mensen en een beetje geluk."}{" "}
+            Dat je mag doen wat je graag doet, en dat er volk rond je blijft dat je graag ziet.
+          </p>
+        </div>
       ) : null}
 
       {burst > 0 ? <Confetti key={burst} /> : null}

@@ -375,6 +375,71 @@ legend {
   background: rgba(225, 29, 72, 0.12);
 }
 
+.wish-note {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid rgba(212, 168, 79, 0.45);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(241, 210, 135, 0.12), rgba(19, 18, 17, 0.72));
+}
+.wish-note p:last-child {
+  margin: 0;
+  max-width: 62ch;
+  color: #efe8dc;
+  line-height: 1.6;
+}
+.wish-form, .inbox-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+.wish-form label, .inbox-page label {
+  color: var(--champagne);
+}
+.wish-form textarea, .inbox-page input[type="password"], .wish-form input[type="email"], .wish-form input[type="text"], #wish-name {
+  width: 100%;
+  padding: 12px 14px;
+  color: var(--cream);
+  background: rgba(19, 18, 17, 0.72);
+  border: 1px solid rgba(212, 168, 79, 0.45);
+  border-radius: 10px;
+  font: inherit;
+}
+.wish-cards {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+.wish-card, .inbox-card, .wish-thanks {
+  padding: 18px;
+  border: 1px solid rgba(212, 168, 79, 0.45);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(241, 210, 135, 0.12), rgba(19, 18, 17, 0.72));
+}
+.wish-name {
+  margin: 0 0 6px;
+  color: var(--gold-bright);
+  font-family: var(--font-display), Outfit, "Segoe UI", sans-serif;
+  font-weight: 600;
+}
+.coin-drop {
+  position: absolute;
+  left: 48%;
+  top: -8%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, #fff4cc, #d4a84f 55%, #9a7228);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.35);
+  animation: coin-fall 900ms cubic-bezier(.2, .7, .2, 1) forwards;
+  z-index: 3;
+}
+@keyframes coin-fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateY(280%) rotate(220deg); opacity: 0; }
+}
+
 .machine-actions {
   display: flex;
   align-items: center;
@@ -543,5 +608,6 @@ legend {
 @media (prefers-reduced-motion: reduce) {
   .wave[data-playing="true"] i,
   .cabinet-reel[data-state="spinning"] .cabinet-strip,
+  .coin-drop,
   .confetti i { animation: none; }
 }
